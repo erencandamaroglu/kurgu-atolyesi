@@ -1,0 +1,7 @@
+﻿Auto-Editor 31.8.0 Windows x86_64 binary, unmodified.
+Source and complete build recipe: https://github.com/WyattBlue/auto-editor/tree/31.8.0
+The binary statically links media dependencies selected by ae.nimble.
+FFmpeg: https://ffmpeg.org/legal.html
+Whisper.cpp / GGML: MIT, see WHISPER_CPP_LICENSE.txt.
+Additional dependency source URLs, fixed versions and patches are listed in ae.nimble and patches/ of the corresponding source archive.
+For redistribution, preserve all copyright notices and comply with each dependency's license. The Auto-Editor repository's Unlicense does not replace dependency licenses.

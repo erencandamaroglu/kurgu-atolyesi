@@ -1,0 +1,130 @@
+{
+  "engineVersion": "31.8.0",
+  "assets": [
+    {
+      "name": "auto-editor.exe",
+      "url": "https://github.com/WyattBlue/auto-editor/releases/download/31.8.0/auto-editor-windows-x86_64.exe",
+      "sha256": "ff86b58c84f8ceccd5b4069543405e545851923c056363171fe955e72a785ce4"
+    },
+    {
+      "name": "ggml-small-q5_1.bin",
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin",
+      "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb"
+    },
+    {
+      "name": "whisper-cuda/cublas64_11.dll",
+      "sha256": "8ca516b96b29c2fba2344909a896bc1cd7951f6cd11fe595a8a3929c02cccbed",
+      "source": "NVIDIA cuBLAS 11.11.3.6 official redistributable"
+    },
+    {
+      "name": "whisper-cuda/cublasLt64_11.dll",
+      "sha256": "3d06ca4e4893adb7a153ecd23a540e92817c967312b44646d8c3f91b089196e6",
+      "source": "NVIDIA cuBLAS 11.11.3.6 official redistributable"
+    },
+    {
+      "name": "whisper-cuda/cudart32_110.dll",
+      "sha256": "b8bfc244dd0916ddf7b45e39c101f165a0d9f4846616eaf34336a2c374409408",
+      "source": "ggml-org/whisper.cpp v1.8.2 official CUDA 11.8 release"
+    },
+    {
+      "name": "whisper-cuda/cudart64_110.dll",
+      "sha256": "ba5c2fb526c4ee4bb218ceb3fa5e8bfde89ce474f38711fdcce802549bf9fc6f",
+      "source": "ggml-org/whisper.cpp v1.8.2 official CUDA 11.8 release"
+    },
+    {
+      "name": "whisper-cuda/cuinj64_118.dll",
+      "sha256": "b97f3becdfa7d5652b456377ced74766f5e21cb52d2d6edac5bc6114d786f040",
+      "source": "ggml-org/whisper.cpp v1.8.2 official CUDA 11.8 release"
+    },
+    {
+      "name": "whisper-cuda/ggml-base.dll",
+      "sha256": "f4756f3b35d70b275e68558663dcb3480e0d761c4fd8674ebe1bc1484a54476a",
+      "source": "ggml-org/whisper.cpp v1.8.2 official CUDA 11.8 release"
+    },
+    {
+      "name": "whisper-cuda/ggml-cpu.dll",
+      "sha256": "7898d3468e5e4633899c877f50ae23097997a47c67666b33b9f773f447c3e229",
+      "source": "ggml-org/whisper.cpp v1.8.2 official CUDA 11.8 release"
+    },
+    {
+      "name": "whisper-cuda/ggml-cuda.dll",
+      "sha256": "eac4bce342b78bb93bec34d89226cc25dc8020fc3bfffc09e2d6e1a3560c4c61",
+      "source": "ggml-org/whisper.cpp v1.8.2 official CUDA 11.8 release"
+    },
+    {
+      "name": "whisper-cuda/ggml.dll",
+      "sha256": "0d26b65b95765b4ab47a34b5103616468040643138adcc0d6e0676b76e9f8cb9",
+      "source": "ggml-org/whisper.cpp v1.8.2 official CUDA 11.8 release"
+    },
+    {
+      "name": "whisper-cuda/NVIDIA_CUBLAS_LICENSE.txt",
+      "sha256": "b9ee12782ca117b887588d99ae1b8c24deb59105e05417fe28ffbd7a55896dd1",
+      "source": "ggml-org/whisper.cpp v1.8.2 official CUDA 11.8 release"
+    },
+    {
+      "name": "whisper-cuda/nvrtc-builtins64_118.dll",
+      "sha256": "8642cd940445f0eb79ae73c04b3dfb8c8e61fc3aca191dc2239b28a9cb6964d8",
+      "source": "ggml-org/whisper.cpp v1.8.2 official CUDA 11.8 release"
+    },
+    {
+      "name": "whisper-cuda/nvrtc64_112_0.dll",
+      "sha256": "7a1d6c894d9db5f043e7cca5ea328bc4f29c45aa7af3f0dd1bde1f31f02b41bd",
+      "source": "ggml-org/whisper.cpp v1.8.2 official CUDA 11.8 release"
+    },
+    {
+      "name": "whisper-cuda/SDL2.dll",
+      "sha256": "de23db1694a3c7a4a735e7ecd3d214b2023cc2267922c6c35d30c7fc7370d677",
+      "source": "ggml-org/whisper.cpp v1.8.2 official CUDA 11.8 release"
+    },
+    {
+      "name": "whisper-cuda/whisper-cli.exe",
+      "sha256": "ec488bf2a27d46a549642411e38b3620770e75d7426552f38ae863b10c2d7845",
+      "source": "ggml-org/whisper.cpp v1.8.2 official CUDA 11.8 release"
+    },
+    {
+      "name": "whisper-cuda/whisper.dll",
+      "sha256": "1a507af58fd89721590fea6592137c07b22592c6873f237da317c5817551955d",
+      "source": "ggml-org/whisper.cpp v1.8.2 official CUDA 11.8 release"
+    },
+    {
+      "name": "ka-gpu-audio.exe",
+      "sha256": "2e5603a257309211715ccc278c7a7ca4bab2a0178326a7102fbb7c617e05882c",
+      "source": "native/gpu-audio.cpp"
+    },
+    {
+      "name": "separation/sherpa-onnx-offline-source-separation.exe",
+      "sha256": "5b31698227e8b348ee7869cb6eade743b8e902859104581369bf3f4dc4eb8a7c",
+      "source": "k2-fsa/sherpa-onnx v2.0.3 sherpa-onnx-v2.0.3-win-x64-shared-MT-Release.tar.bz2 (archive sha256 1d2414ac8921f718ba3188782f80475f525a3d82eeb59cef75ceb9360fbf8182)"
+    },
+    {
+      "name": "separation/onnxruntime.dll",
+      "sha256": "7f66f939a881baf4f46a2216496798edf4a1429878b646d12674aa62f27d8a25",
+      "source": "ONNX Runtime from the same sherpa-onnx v2.0.3 archive"
+    },
+    {
+      "name": "separation/onnxruntime_providers_shared.dll",
+      "sha256": "551d0e1fe4c227d8542314ba718d52f4379e0c7bfe729a37c59833a884e27b4d",
+      "source": "ONNX Runtime from the same sherpa-onnx v2.0.3 archive"
+    },
+    {
+      "name": "separation/models/UVR-MDX-NET-Voc_FT.onnx",
+      "sha256": "e411182ce2c53541fefdcc99a8f46f2fe03978eb22038b9497c1d9d95a00fad4",
+      "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/source-separation-models/UVR-MDX-NET-Voc_FT.onnx"
+    },
+    {
+      "name": "separation/models/UVR-MDX-NET-Inst_HQ_4.onnx",
+      "sha256": "af6de857b80f3ea7c4fd7b0380e7138f5ecf91da3e5f140c463b5aa6d927636f",
+      "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/source-separation-models/UVR-MDX-NET-Inst_HQ_4.onnx"
+    },
+    {
+      "name": "separation/models/spleeter-vocals.onnx",
+      "sha256": "bdc16ab6bf6117ddd4842c19e80e40e2be188fc555295064d424616b0224ac97",
+      "source": "vocals.onnx from https://github.com/k2-fsa/sherpa-onnx/releases/download/source-separation-models/sherpa-onnx-spleeter-2stems.tar.bz2"
+    },
+    {
+      "name": "separation/models/spleeter-accompaniment.onnx",
+      "sha256": "671ace17acd3720674a2bc14de32ac6292453dec20d9eb0ba4255d4ad8e3d8c0",
+      "source": "accompaniment.onnx from the same Spleeter 2-stems archive"
+    }
+  ]
+}

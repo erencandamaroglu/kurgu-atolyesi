@@ -1,0 +1,22 @@
+node_modules/
+extension/node_modules/
+dist/
+.work/
+*.log
+.debug
+
+# Large third-party engines and models: fetched at build time (see README), verified by extension/runtime/assets.json
+extension/runtime/*.exe
+extension/runtime/*.bin
+extension/runtime/whisper-cuda/*
+!extension/runtime/whisper-cuda/*LICENSE*.txt
+extension/runtime/separation/*.exe
+extension/runtime/separation/*.dll
+extension/runtime/separation/models/
+
+# Local working files (not published)
+hafiza/
+versiyon/
+AGENTS.md
+CLAUDE.md
+CUTBACK_INCELEME_VE_PREMIERE_YOL_HARITASI.md

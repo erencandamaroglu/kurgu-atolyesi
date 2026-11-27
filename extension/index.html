@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' file:; connect-src 'none'; object-src 'none'">
+  <title>Kurgu Atölyesi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav aria-label="Araçlar"><button class="tab active" data-page="silence">Sessizlikleri sil</button><button class="tab" data-page="captions">Altyazı</button><button class="tab" data-page="separate">Ses ayır</button><button class="tab" data-page="about">Durum</button></nav>
+  <main>
+    <div class="device-toolbar"><label for="processor">İşlem aygıtı</label><select id="processor"><option value="cpu">CPU · İşlemci</option><option value="gpu">GPU · Ekran kartı</option></select><span id="device-detail">Donanım kontrol ediliyor…</span></div>
+    <section id="context" class="context">
+      <div class="section-heading"><span class="eyebrow">İŞLEM HEDEFİ</span><button id="refresh" class="text-button">↻ Seçimi oku</button></div>
+      <div class="segmented" role="group" aria-label="İşlem aralığı"><button id="range-selection" class="selected">Seçili klip</button><button id="range-inout">In / Out alanı</button><button id="range-track">Kanal</button></div>
+      <div id="track-picker-area" class="hidden"><div id="track-picker" class="track-picker" role="group" aria-label="İşlenecek kanal"></div><p class="hint">Seçilen kanaldaki ilk klipten son klibe kadar işlenir; In/Out gerekmez.</p></div>
+      <div id="selection-info" class="selection-info" role="status">Timeline’dan hedefini seç; Seçimi oku veya işlem düğmesine bas.</div>
+      <div id="tracks-area" class="hidden"><div class="track-label"><span id="tracks-title">Konuşma ses izleri</span> <span id="tracks-note">Müzik izini seçme</span></div><div id="tracks" class="tracks"></div></div>
+    </section>
+
+    <section id="page-silence" class="page">
+      <div class="presets" aria-label="Konuşma profili"><button class="preset selected" data-preset="natural">Doğal</button><button class="preset" data-preset="fast">Hızlı anlatım</button><button class="preset" data-preset="podcast">Podcast</button></div>
+      <div class="settings-grid">
+        <label>En kısa sessizlik <div class="number-unit"><input id="minimum" type="number" min="100" max="10000" step="50" value="600"><span>ms</span></div></label>
+        <label>Kelime öncesi pay <div class="number-unit"><input id="before" type="number" min="0" max="2000" step="10" value="120"><span>ms</span></div></label>
+        <label>Kelime sonrası pay <div class="number-unit"><input id="after" type="number" min="0" max="2000" step="10" value="180"><span>ms</span></div></label>
+      </div>
+      <label class="check-line"><input id="auto-threshold" type="checkbox" checked> Ses eşiğini otomatik belirle</label>
+      <label id="threshold-field" class="threshold-field hidden">Sessizlik eşiği <div class="number-unit"><input id="threshold" type="number" min="-100" max="-5" value="-40"><span>dB</span></div></label>
+      <button id="analyze" class="primary wide">Seçimi analiz et <span>↗</span></button>
+      <div id="silence-result" class="hidden result">
+        <div class="section-heading"><span class="eyebrow">KESİM ÖNİZLEMESİ</span><button id="toggle-cuts" class="text-button">Tümünü değiştir</button></div>
+        <div class="metrics"><div><strong id="cut-count">0</strong><span>kesim</span></div><div><strong id="removed-time">0 sn</strong><span>kısalacak</span></div><div><strong id="result-time">0 sn</strong><span>yeni süre</span></div></div>
+        <canvas id="waveform" width="760" height="100" aria-label="Ses ve kesim aralıkları"></canvas>
+        <audio id="audio-preview" controls preload="metadata"></audio>
+        <p class="hint">Satırdaki ▶ düğmesi Premiere imlecini o araya götürür ve mikrofonu dinletir. İstemediğin kesimin işaretini kaldır.</p>
+        <div id="cuts" class="cut-list"></div>
+        <div class="apply-bar">
+          <button id="apply-cuts" class="primary wide">Kesimleri sekansa uygula <span>✂</span></button>
+          <div class="apply-options"><button id="apply-new" class="text-button">Yeni sekans olarak oluştur</button></div>
+        </div>
+        <p class="hint">Kesimler açık sekansta yerinde yapılır: aralık tüm izlerden çıkarılır ve boşluk kapanır. Her kesim Premiere’da Ctrl+Z ile geri alınabilir.</p>
+      </div>
+    </section>
+
+    <section id="page-captions" class="page hidden">
+      <div class="settings-grid caption-settings"><label>Konuşma dili<select id="language"><option value="tr">Türkçe</option><option value="en">English</option><option value="auto">Otomatik algıla</option></select></label><label>Satır düzeni<select id="line-mode"><option value="auto">Otomatik (anlama göre)</option><option value="fixed">Sabit uzunluk</option></select></label><label id="line-length-field" class="hidden">Satır uzunluğu<div class="number-unit"><input id="line-length" type="number" min="12" max="80" value="40"><span>karakter</span></div></label></div>
+      <p class="hint">Altyazı için tek konuşma izi seç. Sessizlikleri sileceksen önce kesimleri uygula; ardından yeni sekansı seçip altyazı oluştur.</p>
+      <div id="saved-work" class="notice hidden">Bu seçim için kaydedilmiş metin bulundu. <button id="restore-work" class="text-button">Çalışmayı aç</button></div>
+      <button id="transcribe" class="primary wide">Seçimden altyazı oluştur <span>↗</span></button>
+      <div id="caption-result" class="hidden result">
+        <div class="section-heading editor-head"><button id="editor-toggle" class="text-button" title="Seçim, dil ve yeniden oluşturma ayarları">⚙ Ayarlar</button><span id="editor-title" class="eyebrow">METNİ DÜZENLE</span><span class="heading-actions"><button id="regenerate" class="text-button" title="Bu sekansın seçimini güncel ayarlarla yeniden yazıya dök">↻ Yeniden oluştur</button><button id="social-open" class="text-button" title="Kelime kelime vurgulu sosyal medya altyazısı (Reels, Shorts, TikTok)">✦ Sosyal</button><button id="shortcuts-toggle" class="text-button" title="Klavye kısayolları">⌨ Kısayollar</button><button id="caption-undo" class="text-button" disabled>↶ Geri al</button></span></div>
+        <dl id="shortcut-list" class="shortcut-list hidden">
+          <dt>Satıra tıkla</dt><dd>Videoda o ana git</dd>
+          <dt>Enter</dt><dd>Satırı imlecin olduğu yerden böl</dd>
+          <dt>Shift + Enter</dt><dd>Aynı altyazıda alt satıra geç</dd>
+          <dt>Backspace</dt><dd>Satır başındayken öncekiyle birleştir</dd>
+          <dt>Alt + H</dt><dd>Altyazıyı gizle / göster (videoyu kesmez)</dd>
+          <dt>↑ / ↓</dt><dd>Önceki / sonraki satıra geç</dd>
+          <dt>Esc</dt><dd>Yazmayı bırak</dd>
+          <dt>Sınırı sürükle</dt><dd>Altyazının başlangıç/bitişini değiştir (kelimelere yapışır; Alt basılıyken serbest)</dd>
+          <dt>Tekerlek</dt><dd>Dalga biçimini yakınlaştır / uzaklaştır</dd>
+        </dl>
+        <div id="social-panel" class="social-panel hidden" role="dialog" aria-label="Sosyal medya altyazısı">
+          <div class="section-heading"><span class="eyebrow">KELİME KELİME SOSYAL ALTYAZI</span><button id="social-close" class="text-button" title="Kapat (Esc)">✕ Kapat</button></div>
+          <div class="social-preview"><canvas id="social-canvas" aria-label="Altyazı önizlemesi"></canvas></div>
+          <div class="settings-grid social-grid">
+            <label>Ekranda kelime<select id="social-words"><option value="1">1 kelime</option><option value="2">En fazla 2</option><option value="3" selected>En fazla 3</option><option value="4">En fazla 4</option><option value="5">En fazla 5</option></select></label>
+            <label>Vurgu<select id="social-mode"><option value="color">Renkli kelime</option><option value="box">Kutulu kelime</option><option value="none">Vurgusuz</option></select></label>
+            <label>Yazı tipi<select id="social-font"><option value="segoe">Segoe UI Black</option><option value="arialblack">Arial Black</option><option value="impact">Impact</option><option value="bahnschrift">Bahnschrift</option><option value="verdana">Verdana Bold</option><option value="trebuchet">Trebuchet Bold</option><option value="georgia">Georgia Bold</option></select></label>
+            <label>Renkler<span class="color-pair"><input id="social-color" type="color" value="#ffffff" title="Yazı rengi"><input id="social-highlight" type="color" value="#ffd400" title="Vurgu rengi"></span></label>
+            <label>Boyut <output id="social-size-out"></output><input id="social-size" type="range" min="4" max="14" step="0.5" value="8"></label>
+            <label>Dikey konum <output id="social-position-out"></output><input id="social-position" type="range" min="10" max="92" step="1" value="72"></label>
+          </div>
+          <div class="social-checks">
+            <label class="check-line"><input id="social-upper" type="checkbox" checked> BÜYÜK HARF</label>
+            <label class="check-line"><input id="social-strip" type="checkbox" checked> Noktalamayı kaldır</label>
+            <label class="check-line"><input id="social-outline" type="checkbox" checked> Kontur</label>
+            <label class="check-line"><input id="social-shadow" type="checkbox" checked> Gölge</label>
+            <label class="check-line"><input id="social-pop" type="checkbox"> Konuşulan kelimeyi büyüt</label>
+            <label class="check-line"><input id="social-addtrack" type="checkbox" checked> Üst kanal doluysa yeni video kanalı ekle</label>
+          </div>
+          <p id="social-summary" class="hint"></p>
+          <div class="button-pair"><button id="social-graphics" class="primary">Vurgulu grafik olarak ekle</button><button id="social-track" class="secondary">Altyazı kanalı olarak ekle (vurgusuz, Premiere’da biçimlenir)</button></div>
+          <p class="hint">Grafikler sekans boyutunda saydam PNG olarak çizilir, Project panelinde <b>Atölye Sosyal Altyazı</b> klasörüne alınır ve en üstteki boş video kanalına konur. Gizlediğin satırlar atlanır. Metni ya da zamanı değiştirirsen yeniden ekle; eski grafik kanalını silmeyi unutma.</p>
+        </div>
+        <input id="caption-search" type="search" placeholder="Metinde ara…" aria-label="Altyazıda ara">
+        <div id="captions" class="caption-list"></div>
+        <div class="apply-bar">
+          <div id="repeat-caption" class="notice hidden"><label class="check-line"><input id="allow-repeat" type="checkbox"> Yeniden uygulamanın yeni bir altyazı katmanı ekleyeceğini biliyorum.</label></div>
+          <div class="timeline-box"><canvas id="caption-timeline" aria-label="Ses dalga biçimi ve altyazı blokları"></canvas><div class="timeline-hint">Sınırı sürükle: zamanı değiştir · Tıkla: o ana git · Tekerlek: yakınlaştır · Shift + tekerlek ya da boş yeri sürükle: kaydır</div></div>
+          <div class="button-pair"><button id="save-srt" class="secondary">SRT kaydet</button><button id="apply-captions" class="primary">Sekansa altyazı ekle</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-separate" class="page hidden">
+      <div class="settings-grid sep-settings"><label>Ayırma modeli<select id="sep-model"><option value="vocft">UVR Voc_FT · en temiz ses (önerilen)</option><option value="insthq4">UVR Inst_HQ_4 · en temiz müzik</option><option value="spleeter">Spleeter · en hızlı</option></select></label></div>
+      <div class="sep-outputs"><span class="eyebrow">ÇIKTILAR</span><label class="check-line"><input id="sep-voice" type="checkbox" checked> Ses (konuşma / vokal)</label><label class="check-line"><input id="sep-music" type="checkbox" checked> Müzik</label></div>
+      <label class="check-line"><input id="sep-mute" type="checkbox" checked> Kaynak ses izlerini sessize al</label>
+      <label class="check-line"><input id="sep-addtracks" type="checkbox" checked> Boş ses kanalı yoksa yeni kanal ekle</label>
+      <p class="hint">Yukarıda işaretli ses izleri birlikte ayrılır. Sonuçlar Project panelinde <b>Atölye Ses Ayırma</b> klasörüne alınır ve boş ses kanallarına, seçimin başladığı yere konur. İşlem bilgisayarda, işlemciyle yapılır; ses dışarı gönderilmez. UVR modelleri daha temiz ama daha yavaştır.</p>
+      <button id="separate" class="primary wide">Sesi ve müziği ayır <span>↗</span></button>
+      <div id="sep-result" class="notice hidden"></div>
+    </section>
+
+    <section id="page-about" class="page hidden">
+      <div class="page-title"><span class="step">e.</span><div><h1>Yerel işlem durumu</h1><p>Kurgu Atölyesi · Sürüm 1.0.0</p></div></div>
+      <dl class="runtime-info"><dt>Çalışma alanı</dt><dd>Adobe Premiere Pro paneli</dd><dt>Analiz</dt><dd id="analysis-backend">CPU · Yerel ses seviyesi</dd><dt>Altyazı</dt><dd id="caption-backend">CPU · Whisper small Q5_1</dd><dt>Ekran kartı</dt><dd id="gpu-status">GPU seçildiğinde kontrol edilir</dd><dt>Motor paketi</dt><dd id="runtime-status">Kontrol ediliyor…</dd><dt>Premiere</dt><dd id="premiere-version">İşlem başlatılmadı</dd></dl>
+      <p class="hint">GPU ses analizi Direct3D 11 destekli ekran kartlarında çalışır. GPU altyazı bu sürümde NVIDIA CUDA kullanır. CPU seçeneği ekran kartı gerektirmez.</p>
+      <p class="notice">Bu sürüm normal hızlı, iç içe olmayan video/ses kliplerini hedefler. Geçiş, animasyonlu efekt, hız değişikliği ve grafik bulunan sekanslarda kesim durdurulur. XML aktarımında efekt görünümünü sonuç sekansında kontrol et.</p>
+      <p class="hint">Ses ve metin çevrimiçi bir servise gönderilmez. Yerel motor eklentinin arka planında çalışır; ayrı bir uygulama açılmaz. Model kurulum paketine dahildir.</p>
+      <p class="hint">Analiz ve altyazı çalışma dosyaları kullanıcı profilindeki <b>Kurgu Atolyesi / jobs</b> klasöründe tutulur. Premiere’a eklenen SRT dosyaları buradan bağlıdır; projen tamamlanmadan çalışma dosyalarını silme.</p>
+      <button id="open-log" class="secondary">Tanılama kaydını göster</button><pre id="log-view" class="hidden"></pre>
+    </section>
+  </main>
+  <footer><span id="status" role="status" aria-live="polite">Hazır. Premiere bağlantısı yalnızca düğmeye bastığında başlar.</span><button id="cancel" class="text-button hidden">İptal et</button></footer>
+  <script src="caption-timeline.js"></script>
+  <script src="social-render.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>
