@@ -1,8 +1,18 @@
 # Kurgu Atölyesi — Premiere Pro paneli
 
+**Türkçe** · [English](README.en.md)
+
 **Sürüm 1.0.0.** Premiere Pro için yerel çalışan bir kurgu paneli: sessizlikleri siler, Türkçe altyazı çıkarır, kelime kelime sosyal medya altyazısı üretir, sesi ve müziği ayırır. Ses ve görüntü bilgisayardan çıkmaz, internet gerekmez.
 
 Windows x64 içindir. Kullanımın tamamı Premiere Pro içindedir. Sessizlik analizi ve yerel Whisper altyazı motoru eklentinin arka planında çalışır; ses bilgisayardan çıkmaz.
+
+| Sessizlik silme | Altyazı düzenleyicisi |
+|---|---|
+| ![Sessizlik silme: kanal seçimi, dalga biçiminde kesim önizlemesi ve kesim listesi](docs/screenshots/sessizlik.png) | ![Altyazı düzenleyicisi: zaman kodlu satırlar, o anki satır vurgulu, altta dalga biçimi ve altyazı blokları](docs/screenshots/altyazi.png) |
+| **Kelime kelime sosyal altyazı** | **Ses / müzik ayırma** |
+| ![Sosyal altyazı: 9:16 önizlemede konuşulan kelime sarı kutuda, biçim ayarları](docs/screenshots/sosyal.png) | ![Ses ayırma: model seçimi, çıktılar ve yeni ses kanallarına yerleşen sonuç](docs/screenshots/ses-ayir.png) |
+
+Görüntüler örnek verilerle açılmış gerçek paneldir.
 
 ## Kurulum ve kullanım
 
@@ -52,7 +62,7 @@ Zamanlama, Whisper'ın kelime zamanlarından gelir (GPU altyazı). Kelime zaman�
 ## İlk sürüm sınırları
 
 - Yerinde kesim Premiere’ın Extract işlemini kullanır (QE arayüzü; Adobe’nin resmi olarak desteklemediği bir arayüz, 26.5.3’te doğrulandı). “Yeni sekans” seçeneği FCP7 XML ile çalışır; geçiş, animasyonlu efekt ve hız değişikliği içeren sekanslarda durur, mevcut altyazıları taşımaz.
-- Altyazı için tek konuşma ses izi seçilir. Konuşmacı ayırma ve animasyonlu altyazı henüz yoktur.
+- Altyazı için tek konuşma ses izi seçilir. Konuşmacı ayırma henüz yoktur.
 - Sessizlik analizi seviye tabanlıdır; neural VAD değildir. Gürültülü ve düşük sesli kayıtlarda kesim önerilerini dinle.
 - GPU altyazıda her kelimenin zamanı motordan alınır; bölme ve birleştirme bu zamanları kullanır. Kelime ekleyip silersen o satırda ve CPU altyazıda bölme zamanı metin uzunluğundan tahmin edilir.
 - CPU transkripsiyon süresi işlemci ve kaydın uzunluğuna bağlıdır. CPU seçeneğinde ekran kartı gerekmez. Python veya CUDA Toolkit kurulumu gerekmez.
