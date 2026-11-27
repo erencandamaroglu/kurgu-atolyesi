@@ -2,17 +2,17 @@
 
 [Türkçe](README.md) · **English**
 
-**Version 1.0.0.** Kurgu Atölyesi ("editing workshop" in Turkish) is a Premiere Pro panel that runs entirely on your own computer. It removes silences, transcribes Turkish (and English) speech into captions, builds word-by-word social media captions, and separates voice from music. Audio and video never leave the machine and no internet connection is needed.
+**Version 1.1.0.** Kurgu Atölyesi ("editing workshop" in Turkish) is a Premiere Pro panel that runs entirely on your own computer. It removes silences, transcribes Turkish (and English) speech into captions, builds word-by-word social media captions, and separates voice from music. Audio and video never leave the machine and no internet connection is needed.
 
-The panel's interface is in Turkish. It targets Windows x64 and Premiere Pro with CEP 12 (tested on Premiere Pro 26.5.3).
+The interface is available in Turkish and English: switch with the **TR / EN** selector at the top right of the panel. It targets Windows x64 and Premiere Pro with CEP 12 (tested on Premiere Pro 26.5.3).
 
 | Silence removal | Caption editor |
 |---|---|
-| ![Silence removal: track picker, cut preview on the waveform and the list of cuts](docs/screenshots/sessizlik.png) | ![Caption editor: lines with timecodes, the current line highlighted, waveform strip with caption blocks](docs/screenshots/altyazi.png) |
+| ![Silence removal: track picker, cut preview on the waveform and the list of cuts](docs/screenshots/en/sessizlik.png) | ![Caption editor: lines with timecodes, the current line highlighted, waveform strip with caption blocks](docs/screenshots/en/altyazi.png) |
 | **Word-by-word social captions** | **Voice / music separation** |
-| ![Social captions panel: 9:16 preview with the spoken word in a yellow box, style options](docs/screenshots/sosyal.png) | ![Voice / music separation: model choice, outputs and the result placed on new audio tracks](docs/screenshots/ses-ayir.png) |
+| ![Social captions panel: 9:16 preview with the spoken word in a yellow box, style options](docs/screenshots/en/sosyal.png) | ![Voice / music separation: model choice, outputs and the result placed on new audio tracks](docs/screenshots/en/ses-ayir.png) |
 
-The screenshots show the real panel with sample data.
+The screenshots show the real panel in English with sample data (the caption text is a Turkish sample). With English chosen, folders and clips the panel creates in Premiere get English names too.
 
 ## Features
 
@@ -58,7 +58,7 @@ The screenshots show the real panel with sample data.
 
 ## Installation
 
-1. Download `Kurgu-Atolyesi-1.0.0.zip` from the [Releases](https://github.com/erencandamaroglu/kurgu-atolyesi/releases) page and extract it.
+1. Download `Kurgu-Atolyesi-1.1.0.zip` from the [Releases](https://github.com/erencandamaroglu/kurgu-atolyesi/releases) page and extract it.
 2. Close Premiere Pro completely, then run **KUR.vbs**. The package contains the engines and models, so no internet connection is needed. If an earlier version installed under the old name "ECD Kurgu" is present, it is removed.
 3. Open Premiere and choose **Window → Extensions → Kurgu Atölyesi**.
 
@@ -75,7 +75,7 @@ Notes on the installer:
 - Silence detection is level-based, not a neural voice activity detector. Listen to the proposals on noisy or quiet recordings.
 - GPU captions need an NVIDIA card; choose CPU on AMD or Intel machines.
 
-What has been verified, and how, is recorded (in Turkish) in [DOGRULAMA.md](DOGRULAMA.md). For 1.0.0, two features still need their first run in a real Premiere project:
+What has been verified, and how, is recorded (in Turkish) in [DOGRULAMA.md](DOGRULAMA.md). Two features still need their first run in a real Premiere project:
 - word-by-word graphics placed on a real timeline;
 - voice / music separation.
 

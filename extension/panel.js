@@ -23,6 +23,7 @@
     await new Promise(resolve => setTimeout(resolve, 50));
     const Service = moduleRequire(path.join(root, 'service.js'));
     service = new Service(root, host, message => status(message));
+    if (window.KAi18n) service.lang = window.KAi18n.lang();
     const runtime = service.runtime();
     $('runtime-status').textContent = runtime.ready ? 'Motor ve model kurulu' : 'Eksik · tam paketi yeniden kur';
   }
@@ -52,7 +53,7 @@
     // Explicitly load the installed host file; ScriptPath can retain an older engine.
     const script = 'try { $.evalFile(new File(' + JSON.stringify(file) + ')); $._KA.dispatch({command:"health",args:{}}); } catch(e) { "KA_BOOT_ERROR: " + e.toString(); }';
     const health = await evaluate(script, 12000);
-    if (!health.connected || health.version !== '1.0.0') throw new Error('Premiere köprüsünün sürümü eşleşmiyor; paneli kapatıp yeniden aç.');
+    if (!health.connected || health.version !== '1.1.0') throw new Error('Premiere köprüsünün sürümü eşleşmiyor; paneli kapatıp yeniden aç.');
     bridgeReady = true; $('premiere-version').textContent = health.appVersion; trackPlayhead(true);
     log('Premiere bağlantısı hazır · ' + health.appVersion + ' · köprü ' + health.version);
   }
@@ -384,7 +385,7 @@
     const dpr = window.devicePixelRatio || 1;
     canvas.style.width = Math.round(w) + 'px'; canvas.style.height = Math.round(h) + 'px';
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    let words = ['ÖRNEK', 'ALTYAZI', 'METNİ'];
+    let words = ['ÖRNEK', 'ALTYAZI', 'METNİ'].map(w => window.KAi18n ? window.KAi18n.t(w) : w);
     try {
       const plan = service.socialPlan(job, socialOptions(frame, style));
       if (plan.states.length) {
@@ -398,7 +399,8 @@
   }
   function updateSocialSummary() {
     const job = state.transcript; if (!job || !socialOpen()) return;
-    $('social-size-out').textContent = '%' + $('social-size').value; $('social-position-out').textContent = '%' + $('social-position').value;
+    const pct = v => window.KAi18n && window.KAi18n.lang() === 'en' ? v + '%' : '%' + v;
+    $('social-size-out').textContent = pct($('social-size').value); $('social-position-out').textContent = pct($('social-position').value);
     clearTimeout(socialSummaryTimer);
     socialSummaryTimer = setTimeout(() => {
       try {
@@ -491,7 +493,7 @@
     $('caption-undo').addEventListener('click', () => { if (!state.history.length) return; state.transcript.captions = JSON.parse(state.history.pop()); renderCaptions(); });
     $('apply-captions').addEventListener('click', () => task(async () => { if (state.transcript.applied && !$('allow-repeat').checked) throw new Error('Yeniden uygulamak için yeni katman oluşturma seçeneğini işaretle.'); await service.applyCaptions(state.transcript); $('allow-repeat').checked = false; renderCaptions(); status('Altyazılar Premiere sekansına eklendi.'); }));
     $('save-srt').addEventListener('click', () => task(async () => {
-      const result = window.cep.fs.showSaveDialogEx('Altyazıyı kaydet', '', ['srt'], 'altyazi.srt');
+      const result = window.cep.fs.showSaveDialogEx(window.KAi18n.t('Altyazıyı kaydet'), '', ['srt'], window.KAi18n.lang() === 'en' ? 'captions.srt' : 'altyazi.srt');
       if (!result || result.err !== 0 || !result.data) return;
       const target = /\.srt$/i.test(result.data) ? result.data : result.data + '.srt';
       fs.writeFileSync(target, '\ufeff' + captionModule().toSrt(state.transcript.captions), 'utf8'); status('SRT dosyası kaydedildi.');
@@ -542,6 +544,6 @@
       });
     });
     // Expose the real service only for the local developer console; no web/server endpoint.
-    window.kaDiagnostics = { version: '1.0.0', runtime: () => service ? service.runtime() : { ready: false, deferred: true }, host, connect };
+    window.kaDiagnostics = { version: '1.1.0', runtime: () => service ? service.runtime() : { ready: false, deferred: true }, host, connect };
   } catch (error) { status(error.message, true); }
 })();

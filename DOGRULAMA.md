@@ -2,6 +2,11 @@
 
 Bu dosya geliştirme sırasındaki denemeleri kaydeder. Aşağıdaki 0.x numaraları 1.0.0 öncesi geliştirme aşamalarıdır; proje bu aşamalarda **ECD Kurgu** adını taşıyordu.
 
+## 1.1.0 — İngilizce arayüz (27 Kasım 2026)
+
+- Panelin sağ üstünde TR / EN seçici. `extension/i18n.js` ekrana çıkan her metni (etiketler, durum satırları, Premiere ve motor hataları, ipuçları) çevirir; altyazı metni, sekans ve kanal adları çevrilmez. İngilizce seçiliyken Premiere’da oluşturulan klasör ve klip adları da İngilizcedir.
+- Doğrulama: `tests/i18n.test.js`; `node scripts/screenshots.js en` dört ekranı İngilizce açıp Türkçe kalan metinleri listeler (liste boş).
+
 ## 1.0.0 — Kurgu Atölyesi adı ve kelime kelime sosyal altyazı (27 Kasım 2026)
 
 - Ad, eklenti kimliği (`com.kurguatolyesi.premiere`) ve çalışma klasörü (`%LOCALAPPDATA%/Kurgu Atolyesi`) değişti. Kurulum betiği eski adla kurulu paneli kaldırır; eski çalışma klasörü Premiere projelerine bağlı olabileceği için yerinde bırakılır ve kayıtlı altyazılar oradan da açılır.

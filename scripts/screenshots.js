@@ -4,7 +4,10 @@
 const { chromium } = require('@playwright/test');
 const path = require('path'), fs = require('fs'), { pathToFileURL } = require('url');
 const ext = path.join(__dirname, '..', 'extension');
-const out = path.join(__dirname, '..', 'docs', 'screenshots');
+// LANG=en (or the argument "en") takes the English interface into docs/screenshots/en
+const lang = (process.argv[2] || '').toLowerCase() === 'en' ? 'en' : 'tr';
+const out = path.join(__dirname, '..', 'docs', 'screenshots', ...(lang === 'en' ? ['en'] : []));
+const leftovers = new Set();
 const sources = { captions: fs.readFileSync(path.join(ext, 'core/captions.js'), 'utf8'), social: fs.readFileSync(path.join(ext, 'core/social.js'), 'utf8') };
 
 function mock(src) {
@@ -32,7 +35,7 @@ function mock(src) {
     async devices() { return { available: true, nvidia: true, adapter: 'NVIDIA GeForce RTX' }; }
     async analyze(expected) { return { expected, threshold: -42, warning: '', paths: ['C:/jobs/a.wav'], stream: { levels: levels.filter((_, i) => i % 3 === 0), duration: 30 }, cuts: [[103, 132], [290, 327], [530, 560], [662, 690]].map(([a, b], i) => ({ id: 'k' + i, startFrame: a, endFrame: b, enabled: i !== 3 })) }; }
     socialPlan(job, o) { const e = job.expected; return socialMod.socialPlan(job.captions, o, { startFrame: e.startFrame, endFrame: e.endFrame, fps: e.fps }); }
-    async separate() { await new Promise(r => setTimeout(r, 50)); return { model: 'UVR MDX-Net Voc_FT', duration: 30, seconds: 41.2, placed: [{ label: 'Ses', track: 'A3' }, { label: 'Müzik', track: 'A4' }], inBinOnly: 0, added: 0, muted: ['A1', 'A2'], note: '', bin: 'Atölye Ses Ayırma' }; }
+    async separate() { await new Promise(r => setTimeout(r, 50)); return { model: 'UVR MDX-Net Voc_FT', duration: 30, seconds: 41.2, placed: (localStorage.getItem('ka-lang') === 'en' ? ['Voice', 'Music'] : ['Ses', 'Müzik']).map((w, i) => ({ label: snapshot.sequenceName + ' · ' + w + ' (Voc_FT)', track: 'A' + (3 + i) })), inBinOnly: 0, added: 0, muted: ['A1', 'A2'], note: '', bin: localStorage.getItem('ka-lang') === 'en' ? 'Atölye Voice Separation' : 'Atölye Ses Ayırma' }; }
   }
   const audioMod = { energy: () => ({ levels, stepSeconds: 0.01, duration: 30 }) };
   const modules = { path: { dirname: x => x.slice(0, Math.max(x.lastIndexOf('/'), x.lastIndexOf('\\'))), join: (...x) => x.join('/') }, fs: { existsSync: () => true, readdirSync: () => ['audio-1.wav'], readFileSync: () => new Uint8Array(4) }, url: { pathToFileURL: () => ({ href: 'about:blank' }) } };
@@ -48,11 +51,23 @@ function mock(src) {
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+  // English run: list visible interface texts that still look Turkish (sample captions and names excluded).
+  async function leftover(page) {
+    if (lang !== 'en') return;
+    (await page.evaluate(() => {
+      const found = [], turkish = /[çğışÇĞİŞ]|(ve|bir|için|ile|yok|seç|sekans|kanal|altyazı|ses)/i;
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let n; while ((n = w.nextNode())) { const el = n.parentElement; if (!el || el.closest('script,textarea,#captions,#editor-title,.track-chip span,#tracks,#selection-info span') || !el.getClientRects().length) continue; const v = n.nodeValue.trim(); if (v && turkish.test(v)) found.push(v); }
+      document.querySelectorAll('[title],[placeholder],[aria-label]').forEach(e => ['title', 'placeholder', 'aria-label'].forEach(a => { const v = e.getAttribute(a); if (v && turkish.test(v) && !e.closest('#captions')) found.push('@' + v); }));
+      return found;
+    })).forEach(x => leftovers.add(x));
+  }
   async function open(noWork) {
     const page = await browser.newPage({ viewport: { width: 470, height: 860 }, deviceScaleFactor: 2 });
     await page.addInitScript(mock, sources);
     if (noWork) await page.addInitScript(() => { window.__noWork = true; });
     await page.addInitScript(() => { try { localStorage.setItem('ka-range-mode', 'track'); localStorage.setItem('ka-processor', 'gpu'); localStorage.setItem('ka-migrated', '1'); } catch (_) {} });
+    await page.addInitScript(l => { try { localStorage.setItem('ka-lang', l); } catch (_) {} }, lang);
     await page.goto(pathToFileURL(path.join(ext, 'index.html')).href);
     return page;
   }
@@ -63,16 +78,16 @@ function mock(src) {
   // grow the window to the content height so the fixed tab bar and status line stay in place
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   await page.setViewportSize({ width: 470, height: Math.min(1500, height) }); await page.waitForTimeout(300);
-  await page.screenshot({ path: path.join(out, 'sessizlik.png') });
+  await leftover(page); await page.screenshot({ path: path.join(out, 'sessizlik.png') });
   await page.close();
   // 2. caption editor with waveform
   page = await open(false);
   await page.click('[data-page=captions]'); await page.waitForTimeout(1500);
-  await page.screenshot({ path: path.join(out, 'altyazi.png') });
+  await leftover(page); await page.screenshot({ path: path.join(out, 'altyazi.png') });
   // 3. word-by-word social captions
   await page.click('#social-open'); await page.waitForTimeout(400);
   await page.selectOption('#social-mode', 'box'); await page.waitForTimeout(150); // preview lights the 2nd word right after a change
-  await page.screenshot({ path: path.join(out, 'sosyal.png') });
+  await leftover(page); await page.screenshot({ path: path.join(out, 'sosyal.png') });
   await page.close();
   // 4. voice / music separation
   page = await open(true);
@@ -80,7 +95,8 @@ function mock(src) {
   await page.click('#refresh'); await page.waitForTimeout(500);
   await page.locator('#tracks input[value="1"]').check();
   await page.click('#separate'); await page.waitForTimeout(600);
-  await page.screenshot({ path: path.join(out, 'ses-ayir.png') });
+  await leftover(page); await page.screenshot({ path: path.join(out, 'ses-ayir.png') });
   await browser.close();
   console.log('Screenshots: ' + out);
+  if (leftovers.size) console.log('Untranslated:\n' + [...leftovers].join('\n'));
 })().catch(e => { console.error(e); process.exit(1); });

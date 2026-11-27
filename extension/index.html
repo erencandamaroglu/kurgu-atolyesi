@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav aria-label="Araçlar"><button class="tab active" data-page="silence">Sessizlikleri sil</button><button class="tab" data-page="captions">Altyazı</button><button class="tab" data-page="separate">Ses ayır</button><button class="tab" data-page="about">Durum</button></nav>
+  <nav aria-label="Araçlar"><button class="tab active" data-page="silence">Sessizlikleri sil</button><button class="tab" data-page="captions">Altyazı</button><button class="tab" data-page="separate">Ses ayır</button><button class="tab" data-page="about">Durum</button><select id="ui-language" class="lang-select" aria-label="Dil / Language" title="Dil / Language"><option value="tr">TR</option><option value="en">EN</option></select></nav>
   <main>
     <div class="device-toolbar"><label for="processor">İşlem aygıtı</label><select id="processor"><option value="cpu">CPU · İşlemci</option><option value="gpu">GPU · Ekran kartı</option></select><span id="device-detail">Donanım kontrol ediliyor…</span></div>
     <section id="context" class="context">
@@ -106,7 +106,7 @@
     </section>
 
     <section id="page-about" class="page hidden">
-      <div class="page-title"><span class="step">e.</span><div><h1>Yerel işlem durumu</h1><p>Kurgu Atölyesi · Sürüm 1.0.0</p></div></div>
+      <div class="page-title"><span class="step">e.</span><div><h1>Yerel işlem durumu</h1><p>Kurgu Atölyesi · Sürüm 1.1.0</p></div></div>
       <dl class="runtime-info"><dt>Çalışma alanı</dt><dd>Adobe Premiere Pro paneli</dd><dt>Analiz</dt><dd id="analysis-backend">CPU · Yerel ses seviyesi</dd><dt>Altyazı</dt><dd id="caption-backend">CPU · Whisper small Q5_1</dd><dt>Ekran kartı</dt><dd id="gpu-status">GPU seçildiğinde kontrol edilir</dd><dt>Motor paketi</dt><dd id="runtime-status">Kontrol ediliyor…</dd><dt>Premiere</dt><dd id="premiere-version">İşlem başlatılmadı</dd></dl>
       <p class="hint">GPU ses analizi Direct3D 11 destekli ekran kartlarında çalışır. GPU altyazı bu sürümde NVIDIA CUDA kullanır. CPU seçeneği ekran kartı gerektirmez.</p>
       <p class="notice">Bu sürüm normal hızlı, iç içe olmayan video/ses kliplerini hedefler. Geçiş, animasyonlu efekt, hız değişikliği ve grafik bulunan sekanslarda kesim durdurulur. XML aktarımında efekt görünümünü sonuç sekansında kontrol et.</p>
@@ -116,6 +116,7 @@
     </section>
   </main>
   <footer><span id="status" role="status" aria-live="polite">Hazır. Premiere bağlantısı yalnızca düğmeye bastığında başlar.</span><button id="cancel" class="text-button hidden">İptal et</button></footer>
+  <script src="i18n.js"></script>
   <script src="caption-timeline.js"></script>
   <script src="social-render.js"></script>
   <script src="panel.js"></script>

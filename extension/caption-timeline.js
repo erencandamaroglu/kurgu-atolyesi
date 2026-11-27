@@ -154,7 +154,7 @@
   CaptionTimeline.prototype.draw = function () {
     const { w, h } = this.size(), ctx = this.ctx, list = this.captions();
     ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#101414'; ctx.fillRect(0, 0, w, h);
-    if (!this.wave) { ctx.fillStyle = '#6f7873'; ctx.font = '11px Segoe UI, Arial'; ctx.fillText('Ses dalga biçimi bu çalışma için bulunamadı.', 10, h / 2); return; }
+    if (!this.wave) { ctx.fillStyle = '#6f7873'; ctx.font = '11px Segoe UI, Arial'; ctx.fillText(window.KAi18n ? window.KAi18n.t('Ses dalga biçimi bu çalışma için bulunamadı.') : 'Ses dalga biçimi bu çalışma için bulunamadı.', 10, h / 2); return; }
     const top = 18, ruler = 14, waveH = h - top - ruler, mid = top + waveH / 2;
     // blocks
     list.forEach((c, i) => {

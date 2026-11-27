@@ -30,7 +30,7 @@ try {
     if ($manifest.GetElementsByTagName('ScriptPath').Count -or $manifest.GetElementsByTagName('StartOn').Count -or $manifest.GetElementsByTagName('AutoVisible')[0].InnerText -ne 'true') { throw 'Unexpected startup activation in ZIP manifest.' }
     $assets = (Read-ZipText 'extension/runtime/assets.json' | ConvertFrom-Json).assets
     foreach ($asset in $assets) { Check-ZipHash ('extension/runtime/' + $asset.name) $asset.sha256 }
-    foreach ($relative in @('extension/index.html','extension/panel.js','extension/service.js','extension/style.css','extension/host/premiere.jsx','extension/core/audio.js','extension/core/captions.js','extension/core/timeline.js','extension/core/wav.js','extension/core/social.js','extension/caption-timeline.js','extension/social-render.js','extension/runtime/assets.json','scripts/install.ps1','scripts/disable.ps1','scripts/uninstall.ps1','KUR.vbs','DEVRE_DISI_BIRAK.vbs','README.md','DOGRULAMA.md','THIRD_PARTY_NOTICES.md')) {
+    foreach ($relative in @('extension/index.html','extension/panel.js','extension/service.js','extension/style.css','extension/host/premiere.jsx','extension/core/audio.js','extension/core/captions.js','extension/core/timeline.js','extension/core/wav.js','extension/core/social.js','extension/caption-timeline.js','extension/social-render.js','extension/i18n.js','extension/runtime/assets.json','scripts/install.ps1','scripts/disable.ps1','scripts/uninstall.ps1','KUR.vbs','DEVRE_DISI_BIRAK.vbs','README.md','DOGRULAMA.md','THIRD_PARTY_NOTICES.md')) {
         Check-ZipHash $relative (Get-FileHash -LiteralPath (Join-Path $workspace $relative) -Algorithm SHA256).Hash
     }
     $dependency = Read-ZipText 'extension/node_modules/@xmldom/xmldom/package.json' | ConvertFrom-Json

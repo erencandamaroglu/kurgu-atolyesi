@@ -318,7 +318,7 @@ if (!$._KA) $._KA = {};
         if (!seq) fail('Bu altyazının ait olduğu sekans (' + args.expected.sequenceName + ') projede bulunamadı.');
         if (!file.exists) fail('Altyazı çalışma dosyası bulunamadı.');
         if (typeof seq.createCaptionTrack !== 'function') fail('Bu Premiere sürümünde altyazı katmanı API’si bulunamadı.');
-        var bin = app.project.rootItem.createBin('Atölye Altyazı - ' + args.name);
+        var bin = app.project.rootItem.createBin((args.binPrefix ? String(args.binPrefix) : 'Atölye Altyazı - ') + args.name);
         if (!app.project.importFiles([file.fsName], true, bin, false)) fail('SRT Premiere’a alınamadı.');
         var imported = null;
         for (var i = 0; i < bin.children.numItems; i++) {
@@ -426,7 +426,7 @@ if (!$._KA) $._KA = {};
     api.dispatch = function (request) {
         try {
             var result;
-            if (request.command === 'health') result = { version: '1.0.0', appVersion: app.version, connected: true };
+            if (request.command === 'health') result = { version: '1.1.0', appVersion: app.version, connected: true };
             else if (request.command === 'probe') result = probe(request.args.mode);
             else if (request.command === 'snapshot') result = snapshot(request.args.mode, request.args.track);
             else if (request.command === 'filledTracks') result = filledTracks();

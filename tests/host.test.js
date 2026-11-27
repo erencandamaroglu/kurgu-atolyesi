@@ -64,7 +64,7 @@ test('host error transport preserves quotes, newlines and Turkish characters', (
 test('host health does not require a selected clip and reports the bridge version', () => {
   const f=fixture(); f.seq.getSelection=()=>[];
   const result=f.request('health',{});
-  assert.equal(result.ok,true);assert.equal(result.result.connected,true);assert.equal(result.result.version,'1.0.0');
+  assert.equal(result.ok,true);assert.equal(result.result.connected,true);assert.equal(result.result.version,'1.1.0');
 });
 test('selection probe updates when the timeline selection changes without reading all source metadata', () => {
   const f=fixture();const before=f.request('probe',{mode:'selection'}).result.token;

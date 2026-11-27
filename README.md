@@ -2,9 +2,9 @@
 
 **Türkçe** · [English](README.en.md)
 
-**Sürüm 1.0.0.** Premiere Pro için yerel çalışan bir kurgu paneli: sessizlikleri siler, Türkçe altyazı çıkarır, kelime kelime sosyal medya altyazısı üretir, sesi ve müziği ayırır. Ses ve görüntü bilgisayardan çıkmaz, internet gerekmez.
+**Sürüm 1.1.0.** Premiere Pro için yerel çalışan bir kurgu paneli: sessizlikleri siler, Türkçe altyazı çıkarır, kelime kelime sosyal medya altyazısı üretir, sesi ve müziği ayırır. Ses ve görüntü bilgisayardan çıkmaz, internet gerekmez.
 
-Windows x64 içindir. Kullanımın tamamı Premiere Pro içindedir. Sessizlik analizi ve yerel Whisper altyazı motoru eklentinin arka planında çalışır; ses bilgisayardan çıkmaz.
+Arayüz Türkçe ve İngilizcedir; panelin sağ üstündeki **TR / EN** seçiciyle değişir. Windows x64 içindir. Kullanımın tamamı Premiere Pro içindedir. Sessizlik analizi ve yerel Whisper altyazı motoru eklentinin arka planında çalışır; ses bilgisayardan çıkmaz.
 
 | Sessizlik silme | Altyazı düzenleyicisi |
 |---|---|
@@ -16,7 +16,7 @@ Görüntüler örnek verilerle açılmış gerçek paneldir.
 
 ## Kurulum ve kullanım
 
-1. `Kurgu-Atolyesi-1.0.0.zip` paketini bir klasöre çıkart.
+1. `Kurgu-Atolyesi-1.1.0.zip` paketini bir klasöre çıkart.
 2. Premiere'ı tamamen kapat, sonra **KUR.vbs** dosyasını çalıştır. Açık Premiere'a kurulum yapılmaz. Paket modeli ve motoru içerir; bu aşamada internet gerekmez.
 3. Premiere'ı yeniden aç. **Window → Extensions → Kurgu Atölyesi** menüsünden paneli aç.
 4. Timeline'da tek video klibi seç veya **I** ve **O** ile bir alan belirle.
@@ -26,7 +26,7 @@ Görüntüler örnek verilerle açılmış gerçek paneldir.
 7. Altyazı için sonuç sekansını/aralığını oku. **Altyazı → Seçimden altyazı oluştur** ile metni düzenle ve **Sekansa altyazı ekle** düğmesini kullan.
    **Satır düzeni** varsayılan olarak **Otomatik (anlama göre)**: satırlar cümle, virgül ve duraklamalardan bölünür, “bir/ve/bu…” satır sonunda kalmaz. İstersen **Sabit uzunluk** seçip karakter sayısı girersin. Düzenleyicideki **↻ Yeniden oluştur** seçimi güncel ayarlarla yeniden yazıya döker (iki tıklama ister; düzenlemeler gider). Her altyazı kendi sekansına aittir: Premiere’da sekans değiştirince panel o sekansın altyazısını açar, “Sekansa altyazı ekle” her zaman kendi sekansına ekler.
 
-İlk denemeyi standart **Kurgu / Editing** çalışma alanında kısa bir kliple yap. **Durum** sekmesinde sürüm **1.0.0** görünmeli. Açılışta tekrar sorun olursa Premiere'ı kapattıktan sonra paketteki **DEVRE_DISI_BIRAK.vbs** dosyasını çalıştır. Bu araç yalnızca eklentiyi silmeden Adobe yükleme klasörü dışına yedekler; proje, medya ve altyazı iş dosyalarını korur.
+İlk denemeyi standart **Kurgu / Editing** çalışma alanında kısa bir kliple yap. **Durum** sekmesinde sürüm **1.1.0** görünmeli. Açılışta tekrar sorun olursa Premiere'ı kapattıktan sonra paketteki **DEVRE_DISI_BIRAK.vbs** dosyasını çalıştır. Bu araç yalnızca eklentiyi silmeden Adobe yükleme klasörü dışına yedekler; proje, medya ve altyazı iş dosyalarını korur.
 
 Seçili klip modu, klibin kaynak dosyasının tamamını değil timeline'daki başlangıç/bitişini işler. Yerinde kesim tüm izleri birlikte kaydırır; kilitli iz varsa işlem başlamadan durur. Analiz sırasında geçici değiştirilen ses izi mute durumları ve iz hedefleme ayarları geri yüklenir.
 

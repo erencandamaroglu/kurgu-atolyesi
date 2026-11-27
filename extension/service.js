@@ -28,12 +28,14 @@ function tokenWords(tokens) {
 class Service {
   constructor(root, host, progress) {
     this.root = root; this.host = host; this.progress = progress;
+    this.lang = 'tr'; // names created in Premiere (folders, clips) follow the interface language
     this.child = null; this.cancelled = false;
     this.cache = path.join(process.env.LOCALAPPDATA || os.tmpdir(), 'Kurgu Atolyesi', 'jobs');
     fs.mkdirSync(this.cache, { recursive: true });
     // Work made before the rename stays where it is (Premiere projects link to those files) and can still be reopened.
     this.legacyCache = path.join(process.env.LOCALAPPDATA || os.tmpdir(), 'ECD Kurgu', 'jobs');
   }
+  named(turkish, english) { return this.lang === 'en' ? english : turkish; }
   ownsDirectory(directory) {
     const resolved = path.resolve(directory);
     return [this.cache, this.legacyCache].filter(Boolean).some(root => resolved.startsWith(path.resolve(root) + path.sep));
@@ -208,10 +210,10 @@ class Service {
     const seconds = (Date.now() - started) / 1000;
     const files = [];
     const tag = model.label.replace(/^UVR MDX-Net /, '');
-    if (outputs.voice) files.push({ path: voicePath, label: expected.sequenceName + ' · Ses (' + tag + ')' });
-    if (outputs.music) files.push({ path: musicPath, label: expected.sequenceName + ' · Müzik (' + tag + ')' });
+    if (outputs.voice) files.push({ path: voicePath, label: expected.sequenceName + this.named(' · Ses (', ' · Voice (') + tag + ')' });
+    if (outputs.music) files.push({ path: musicPath, label: expected.sequenceName + this.named(' · Müzik (', ' · Music (') + tag + ')' });
     this.progress('Premiere’a ekleniyor…');
-    const placed = await this.host('placeStems', { expected, files, binName: 'Atölye Ses Ayırma', addTracks: !!options.addTracks, muteSources: !!options.muteSources, sourceIndexes: indexes });
+    const placed = await this.host('placeStems', { expected, files, binName: this.named('Atölye Ses Ayırma', 'Atölye Voice Separation'), addTracks: !!options.addTracks, muteSources: !!options.muteSources, sourceIndexes: indexes });
     return Object.assign({ seconds, duration: expected.duration, model: model.label, directory }, placed);
   }
   runEngine(args) {
@@ -344,7 +346,7 @@ class Service {
   // files: [{ path, startFrame, endFrame }] in time order
   async placeSocial(job, files, options) {
     if (!files.length) throw new Error('Gösterilecek altyazı yok.');
-    const e = job.expected, chunk = 60, binName = 'Atölye Sosyal Altyazı · ' + e.sequenceName;
+    const e = job.expected, chunk = 60, binName = this.named('Atölye Sosyal Altyazı · ', 'Atölye Social Captions · ') + e.sequenceName;
     let trackIndex = -1, track = '', added = 0, fixed = 0;
     for (let i = 0; i < files.length; i += chunk) {
       this.check();
@@ -362,7 +364,7 @@ class Service {
     if (!srt) throw new Error('Gösterilecek altyazı yok.');
     const file = path.join(job.directory, 'sosyal-' + Date.now() + '.srt');
     fs.writeFileSync(file, '\ufeff' + srt, 'utf8');
-    await this.host('captions', { expected: e, path: file, name: e.sequenceName + ' · Sosyal' });
+    await this.host('captions', { expected: e, path: file, name: e.sequenceName + this.named(' · Sosyal', ' · Social'), binPrefix: this.named('Atölye Altyazı - ', 'Atölye Captions - ') });
     return { count: cues.length };
   }
   async applyCaptions(job) {
@@ -370,7 +372,7 @@ class Service {
     if (!srt) throw new Error('Gösterilecek altyazı yok.');
     const file = path.join(job.directory, 'captions-' + Date.now() + '.srt');
     fs.writeFileSync(file, '\ufeff' + srt, 'utf8');
-    const result = await this.host('captions', { expected: job.expected, path: file, name: job.expected.sequenceName });
+    const result = await this.host('captions', { expected: job.expected, path: file, name: job.expected.sequenceName, binPrefix: this.named('Atölye Altyazı - ', 'Atölye Captions - ') });
     job.applied = true;
     this.persistTranscript(job);
     return result;

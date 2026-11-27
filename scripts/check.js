@@ -4,7 +4,7 @@ const path = require('path');
 const vm = require('vm');
 const { DOMParser } = require('@xmldom/xmldom');
 const root = path.join(__dirname, '..');
-const paths = ['extension/panel.js', 'extension/service.js', 'extension/host/premiere.jsx', 'extension/core/audio.js', 'extension/core/captions.js', 'extension/core/timeline.js', 'extension/core/social.js', 'extension/core/wav.js', 'extension/social-render.js', 'extension/caption-timeline.js'];
+const paths = ['extension/panel.js', 'extension/service.js', 'extension/host/premiere.jsx', 'extension/core/audio.js', 'extension/core/captions.js', 'extension/core/timeline.js', 'extension/core/social.js', 'extension/core/wav.js', 'extension/social-render.js', 'extension/caption-timeline.js', 'extension/i18n.js'];
 paths.forEach(file => { new vm.Script(fs.readFileSync(path.join(root, file), 'utf8'), { filename: file }); console.log('Syntax OK: ' + file); });
 const manifest = new DOMParser({ onError: (level, message) => { if (level !== 'warning') throw new Error(message); } }).parseFromString(fs.readFileSync(path.join(root, 'extension/CSXS/manifest.xml'), 'utf8'), 'application/xml');
 if (manifest.getElementsByTagName('ScriptPath').length || manifest.getElementsByTagName('StartOn').length) throw new Error('No automatic host scripts or application startup hooks are permitted.');
